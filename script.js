@@ -12,6 +12,12 @@ const DESTINATIONS = [
     { name: 'Wenchi Crater Lake', page: 'blog9.html' },
 ];
 
+// localStorage can be unavailable (privacy mode, sandboxed frames)
+const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} },
+};
+
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ─── Menu ─────────────────────────────────────────────────────── */
@@ -50,11 +56,11 @@ function initSlider() {
     const AUTOPLAY_MS = 7000;
     const last = items.length - 1;
 
-    let active = parseInt(localStorage.getItem('activeSlideIndex'), 10);
+    let active = parseInt(store.get('activeSlideIndex'), 10);
     if (isNaN(active) || active < 0 || active > last) active = 0;
 
     let timer = null;
-    let paused = reduceMotion || localStorage.getItem('sliderPaused') === '1';
+    let paused = reduceMotion || store.get('sliderPaused') === '1';
     let hovering = false;
     slider.style.setProperty('--autoplay', AUTOPLAY_MS + 'ms');
 
@@ -80,7 +86,7 @@ function initSlider() {
             void counter.offsetWidth;
             counter.classList.add('tick');
         }
-        localStorage.setItem('activeSlideIndex', active);
+        store.set('activeSlideIndex', active);
         restartTimer();
     };
 
@@ -102,7 +108,7 @@ function initSlider() {
         slider.classList.toggle('paused', p);
         playBtn.classList.toggle('paused', p);
         playBtn.setAttribute('aria-label', p ? 'Play slideshow' : 'Pause slideshow');
-        localStorage.setItem('sliderPaused', p ? '1' : '0');
+        store.set('sliderPaused', p ? '1' : '0');
         // restart the bar so it matches the timer
         dots[active].classList.remove('active'); void slider.offsetWidth; dots[active].classList.add('active');
         restartTimer();
@@ -197,7 +203,7 @@ function initBlog(here) {
 
     // Opening the slider from an article lands on that destination
     if (idx >= 0) {
-        localStorage.setItem('activeSlideIndex', idx);
+        store.set('activeSlideIndex', idx);
         document.title = `${DESTINATIONS[idx].name} | Where To?`;
     }
 
