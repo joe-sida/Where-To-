@@ -249,29 +249,45 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
     opacity: 0;
 }
 
-/* ─── The rotating image discs ───
-   Three discs (outer, middle, inner) show the same photo at the same
+/* ─── The rotating image shapes ───
+   Three layers (outer, middle, inner) show the same photo at the same
    scale and centre. While a slide changes they turn at different angles;
-   once it settles they line up exactly into one seamless photo. */
+   once it settles they line up exactly into one seamless photo.
+   Each slide gets a shape (shuffled by script.js):
+     --clip  the shape
+     --k     how much bigger the outer shape must be to still cover the
+             screen at rest (1 / cos(180deg / sides) for polygons)       */
+.slider .list .item {
+    --clip: circle(50%);
+    --k: 1;
+}
+.slider .list .item.shape-circle   { --clip: circle(50%); --k: 1; }
+.slider .list .item.shape-squircle { --clip: inset(0 round 24%); --k: 1; }
+.slider .list .item.shape-hexagon  { --clip: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%); --k: 1.16; }
+.slider .list .item.shape-diamond  { --clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); --k: 1.42; }
+.slider .list .item.shape-octagon  { --clip: polygon(30.9% 3.8%, 69.1% 3.8%, 96.2% 30.9%, 96.2% 69.1%, 69.1% 96.2%, 30.9% 96.2%, 3.8% 69.1%, 3.8% 30.9%); --k: 1.09; }
+.slider .list .item.shape-pentagon { --clip: polygon(50% 0%, 97.6% 34.5%, 79.4% 90.5%, 20.6% 90.5%, 2.4% 34.5%); --k: 1.24; }
+
 .slider .list .item .image {
+    --r1: calc(0.7 / var(--k));   /* middle layer, relative to outer */
+    --r2: calc(0.3 / var(--k));   /* inner layer */
     flex-shrink: 0;
-    width: var(--diameter);
-    height: var(--diameter);
+    width: calc(var(--diameter) * var(--k));
+    height: calc(var(--diameter) * var(--k));
     background-image: var(--url);
-    /* "auto 100%" = cover for landscape photos, and lets the inner
-       discs match the exact same scale below */
-    background-size: auto 100%;
+    /* sized by the screen diagonal so every layer matches exactly */
+    background-size: auto var(--diameter);
     background-position: center;
-    border-radius: 50%;
+    clip-path: var(--clip);
     position: relative;
     transform: rotate(-60deg) scale(1.05);
-    filter: blur(30px) saturate(0.6);
+    filter: blur(10px) saturate(0.7);
     transition:
         transform var(--speed) var(--ease),
         filter var(--speed) var(--ease),
         translate 0.8s var(--ease-out);
     will-change: transform, filter;
-    /* mouse parallax, driven from JS (moves all discs together) */
+    /* mouse parallax, driven from JS (moves all layers together) */
     translate: var(--px, 0) var(--py, 0);
 }
 
@@ -279,28 +295,26 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
 .slider .list .item .image::after {
     position: absolute;
     content: '';
-    border-radius: 50%;
     top: 50%;
     left: 50%;
-    width: 70%;
-    height: 70%;
+    width: calc(100% * var(--r1));
+    height: calc(100% * var(--r1));
+    clip-path: var(--clip);
     transform: translate(-50%, -50%) rotate(-120deg);
     background-image: var(--url);
-    /* same pixel size as the outer disc's photo: 100% / 70% */
-    background-size: auto calc(100% / 0.7);
+    background-size: auto var(--diameter);
     background-position: center;
-    /* ring + shadow only while turning; they fade out when aligned */
-    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18), 0 30px 80px rgba(0, 0, 0, 0.45);
+    /* layers read as separate shapes only while turning */
+    filter: brightness(0.8);
     transition:
         transform calc(var(--speed) * 1.15) var(--ease),
-        box-shadow var(--speed) var(--ease);
+        filter var(--speed) var(--ease);
     will-change: transform;
 }
 .slider .list .item .image::after {
-    width: 30%;
-    height: 30%;
-    background-size: auto calc(100% / 0.3);
-    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 60px rgba(0, 0, 0, 0.6);
+    width: calc(100% * var(--r2));
+    height: calc(100% * var(--r2));
+    filter: brightness(1.25);
     transform: translate(-50%, -50%) rotate(-170deg);
     transition-duration: calc(var(--speed) * 1.3), var(--speed);
 }
@@ -318,7 +332,7 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
 .slider .item.active .image::before,
 .slider .item.active .image::after {
     transform: translate(-50%, -50%) rotate(0deg);
-    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0), 0 0 0 rgba(0, 0, 0, 0);
+    filter: brightness(1);
 }
 
 /* slides after the active one */
