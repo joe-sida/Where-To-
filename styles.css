@@ -250,33 +250,27 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
 }
 
 /* ─── The rotating image shapes ───
-   Three layers (outer, middle, inner) show the same photo at the same
-   scale and centre. While a slide changes they turn at different angles;
-   once it settles they line up exactly into one seamless photo.
-   Each slide gets a shape (shuffled by script.js):
-     --clip  the shape
-     --k     how much bigger the outer shape must be to still cover the
-             screen at rest (1 / cos(180deg / sides) for polygons)       */
-.slider .list .item {
-    --clip: circle(50%);
-    --k: 1;
-}
-.slider .list .item.shape-circle   { --clip: circle(50%); --k: 1; }
-.slider .list .item.shape-squircle { --clip: inset(0 round 24%); --k: 1; }
-.slider .list .item.shape-hexagon  { --clip: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%); --k: 1.16; }
-.slider .list .item.shape-diamond  { --clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); --k: 1.42; }
-.slider .list .item.shape-octagon  { --clip: polygon(30.9% 3.8%, 69.1% 3.8%, 96.2% 30.9%, 96.2% 69.1%, 69.1% 96.2%, 30.9% 96.2%, 3.8% 69.1%, 3.8% 30.9%); --k: 1.09; }
-.slider .list .item.shape-pentagon { --clip: polygon(50% 0%, 97.6% 34.5%, 79.4% 90.5%, 20.6% 90.5%, 2.4% 34.5%); --k: 1.24; }
+   Three layers show the same photo at the same scale and centre: the
+   outer disc and two inner shapes. While a slide changes they turn at
+   different angles; once it settles they line up into one seamless photo.
+   Each slide's inner shapes come from --clip (set per slide in script.js). */
+.slider .list .item { --clip: circle(50%); }
+.slider .list .item.shape-circle   { --clip: circle(50%); }
+.slider .list .item.shape-diamond  { --clip: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); }
+.slider .list .item.shape-square   { --clip: inset(8% round 4%); }
+.slider .list .item.shape-hexagon  { --clip: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%); }
+.slider .list .item.shape-triangle { --clip: polygon(50% 4%, 97% 85%, 3% 85%); }
+.slider .list .item.shape-star     { --clip: polygon(50% 0%, 61.2% 34.5%, 97.6% 34.5%, 68.2% 55.9%, 79.4% 90.5%, 50% 69.1%, 20.6% 90.5%, 31.8% 55.9%, 2.4% 34.5%, 38.8% 34.5%); }
 
 .slider .list .item .image {
     flex-shrink: 0;
-    width: calc(var(--diameter) * var(--k));
-    height: calc(var(--diameter) * var(--k));
+    width: var(--diameter);
+    height: var(--diameter);
     background-image: var(--url);
     /* sized by the screen diagonal so every layer matches exactly */
     background-size: auto var(--diameter);
     background-position: center;
-    clip-path: var(--clip);
+    border-radius: 50%;
     position: relative;
     transform: rotate(-60deg) scale(1.05);
     filter: blur(8px) saturate(0.7);
@@ -292,7 +286,7 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
    The span itself is a slightly larger copy of the shape in white, so
    it shows as a thin glowing outline; its ::before holds the photo.  */
 .slider .item .lens {
-    --r: calc(0.7 / var(--k));
+    --r: 0.5;
     --turn: -120deg;
     position: absolute;
     top: 50%;
@@ -307,7 +301,7 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
         background var(--speed) var(--ease);
 }
 .slider .item .lens.l2 {
-    --r: calc(0.3 / var(--k));
+    --r: 0.24;
     --turn: -170deg;
     background: rgba(255, 255, 255, 0.7);
     transition-duration: calc(var(--speed) * 1.3), var(--speed);

@@ -197,22 +197,10 @@ function initSlider() {
         img.insertAdjacentHTML('beforeend', '<span class="lens l1"></span><span class="lens l2"></span>');
     });
 
-    /* give each slide a shuffled shape, never the same twice in a row */
-    const SHAPES = ['circle', 'hexagon', 'diamond', 'squircle', 'octagon', 'pentagon'];
-    let bag = [];
-    let prevShape = null;
-    items.forEach(item => {
-        if (!bag.length) bag = SHAPES.slice().sort(() => Math.random() - 0.5);
-        let i = bag.findIndex(s => s !== prevShape);
-        const shape = bag.splice(i, 1)[0];
-        item.classList.add('shape-' + shape);
-        prevShape = shape;
-    });
-    // first and last slide meet when looping
-    if (items.length > 1 && items[0].className === items[last].className) {
-        const s = SHAPES.find(x => !items[last - 1].classList.contains('shape-' + x) && !items[0].classList.contains('shape-' + x));
-        items[last].className = items[last].className.replace(/shape-\w+/, 'shape-' + s);
-    }
+    /* each slide gets its own shape, in a mixed order so neighbours
+       always look different (edit this list to change them) */
+    const SHAPES = ['diamond', 'circle', 'star', 'hexagon', 'triangle', 'square', 'star', 'diamond', 'hexagon'];
+    items.forEach((item, i) => item.classList.add('shape-' + SHAPES[i % SHAPES.length]));
 
     slider.classList.toggle('paused', paused);
     playBtn.classList.toggle('paused', paused);
