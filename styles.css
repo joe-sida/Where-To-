@@ -249,13 +249,18 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
     opacity: 0;
 }
 
-/* ─── The rotating image discs (original effect, refined) ─── */
+/* ─── The rotating image discs ───
+   Three discs (outer, middle, inner) show the same photo at the same
+   scale and centre. While a slide changes they turn at different angles;
+   once it settles they line up exactly into one seamless photo. */
 .slider .list .item .image {
     flex-shrink: 0;
     width: var(--diameter);
     height: var(--diameter);
     background-image: var(--url);
-    background-size: cover;
+    /* "auto 100%" = cover for landscape photos, and lets the inner
+       discs match the exact same scale below */
+    background-size: auto 100%;
     background-position: center;
     border-radius: 50%;
     position: relative;
@@ -266,7 +271,7 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
         filter var(--speed) var(--ease),
         translate 0.8s var(--ease-out);
     will-change: transform, filter;
-    /* mouse parallax, driven from JS */
+    /* mouse parallax, driven from JS (moves all discs together) */
     translate: var(--px, 0) var(--py, 0);
 }
 
@@ -280,45 +285,40 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
     width: 70%;
     height: 70%;
     transform: translate(-50%, -50%) rotate(-120deg);
-    background-image: linear-gradient(to right, #0005, #0003), var(--url);
-    background-size: cover;
+    background-image: var(--url);
+    /* same pixel size as the outer disc's photo: 100% / 70% */
+    background-size: auto calc(100% / 0.7);
     background-position: center;
-    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 30px 80px rgba(0, 0, 0, 0.45);
-    transition: transform calc(var(--speed) * 1.15) var(--ease);
+    /* ring + shadow only while turning; they fade out when aligned */
+    box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18), 0 30px 80px rgba(0, 0, 0, 0.45);
+    transition:
+        transform calc(var(--speed) * 1.15) var(--ease),
+        box-shadow var(--speed) var(--ease);
     will-change: transform;
 }
 .slider .list .item .image::after {
     width: 30%;
     height: 30%;
-    background-image: var(--url);
-    border: 3px solid rgba(255, 255, 255, 0.18);
-    box-shadow: 0 0 0 10px rgba(255, 255, 255, 0.04), 0 0 60px rgba(0, 0, 0, 0.6);
+    background-size: auto calc(100% / 0.3);
+    box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 60px rgba(0, 0, 0, 0.6);
     transform: translate(-50%, -50%) rotate(-170deg);
-    transition-duration: calc(var(--speed) * 1.3);
+    transition-duration: calc(var(--speed) * 1.3), var(--speed);
 }
 
-/* active slide */
+/* active slide: everything lines up into one photo */
 .slider .list .item.active {
     pointer-events: auto;
     opacity: 1;
 }
 .slider .item.active .image {
     filter: blur(0) saturate(1);
-    transform: rotate(0deg) scale(1);
+    /* slightly over-sized so the parallax never shows an edge */
+    transform: rotate(0deg) scale(1.03);
 }
 .slider .item.active .image::before,
 .slider .item.active .image::after {
     transform: translate(-50%, -50%) rotate(0deg);
-}
-/* slow, continuous drift of the inner lenses while a slide is showing */
-.slider .item.active .image::after {
-    animation: orbit 40s linear infinite;
-}
-.slider .item.active .image::before {
-    animation: orbit 90s linear infinite reverse;
-}
-@keyframes orbit {
-    to { rotate: 360deg; }
+    box-shadow: inset 0 0 0 0 rgba(255, 255, 255, 0), 0 0 0 rgba(0, 0, 0, 0);
 }
 
 /* slides after the active one */
