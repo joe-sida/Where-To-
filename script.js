@@ -64,7 +64,17 @@ function initSlider() {
     let hovering = false;
     slider.style.setProperty('--autoplay', AUTOPLAY_MS + 'ms');
 
+    let leaveTimer = null;
+    let shown = null;
     const setSlider = () => {
+        // keep the outgoing slide drawn just long enough to animate out
+        if (shown !== null && shown !== active) {
+            items.forEach(it => it.classList.remove('leaving'));
+            items[shown].classList.add('leaving');
+            clearTimeout(leaveTimer);
+            leaveTimer = setTimeout(() => items.forEach(it => it.classList.remove('leaving')), 1600);
+        }
+        shown = active;
         items.forEach((item, i) => {
             const on = i === active;
             item.classList.toggle('active', on);
@@ -179,6 +189,12 @@ function initSlider() {
     window.addEventListener('resize', () => {
         clearTimeout(resizeTimer);
         resizeTimer = setTimeout(setDiameter, 100);
+    });
+
+    /* two inner layers per slide for the rotating shapes */
+    items.forEach(item => {
+        const img = item.querySelector('.image');
+        img.insertAdjacentHTML('beforeend', '<span class="lens l1"></span><span class="lens l2"></span>');
     });
 
     /* give each slide a shuffled shape, never the same twice in a row */

@@ -269,8 +269,6 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
 .slider .list .item.shape-pentagon { --clip: polygon(50% 0%, 97.6% 34.5%, 79.4% 90.5%, 20.6% 90.5%, 2.4% 34.5%); --k: 1.24; }
 
 .slider .list .item .image {
-    --r1: calc(0.7 / var(--k));   /* middle layer, relative to outer */
-    --r2: calc(0.3 / var(--k));   /* inner layer */
     flex-shrink: 0;
     width: calc(var(--diameter) * var(--k));
     height: calc(var(--diameter) * var(--k));
@@ -281,43 +279,56 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
     clip-path: var(--clip);
     position: relative;
     transform: rotate(-60deg) scale(1.05);
-    filter: blur(10px) saturate(0.7);
+    filter: blur(8px) saturate(0.7);
     transition:
         transform var(--speed) var(--ease),
         filter var(--speed) var(--ease),
         translate 0.8s var(--ease-out);
-    will-change: transform, filter;
     /* mouse parallax, driven from JS (moves all layers together) */
     translate: var(--px, 0) var(--py, 0);
 }
 
-.slider .list .item .image::before,
-.slider .list .item .image::after {
+/* The two inner layers (<span class="lens">, added by script.js).
+   The span itself is a slightly larger copy of the shape in white, so
+   it shows as a thin glowing outline; its ::before holds the photo.  */
+.slider .item .lens {
+    --r: calc(0.7 / var(--k));
+    --turn: -120deg;
     position: absolute;
-    content: '';
     top: 50%;
     left: 50%;
-    width: calc(100% * var(--r1));
-    height: calc(100% * var(--r1));
+    width: calc(100% * var(--r));
+    height: calc(100% * var(--r));
     clip-path: var(--clip);
-    transform: translate(-50%, -50%) rotate(-120deg);
+    background: rgba(255, 255, 255, 0.55);
+    transform: translate(-50%, -50%) rotate(var(--turn));
+    transition:
+        transform calc(var(--speed) * 1.15) var(--ease),
+        background var(--speed) var(--ease);
+}
+.slider .item .lens.l2 {
+    --r: calc(0.3 / var(--k));
+    --turn: -170deg;
+    background: rgba(255, 255, 255, 0.7);
+    transition-duration: calc(var(--speed) * 1.3), var(--speed);
+}
+.slider .item .lens::before {
+    content: '';
+    position: absolute;
+    inset: 3px;
+    clip-path: var(--clip);
     background-image: var(--url);
     background-size: auto var(--diameter);
     background-position: center;
-    /* layers read as separate shapes only while turning */
-    filter: brightness(0.8);
-    transition:
-        transform calc(var(--speed) * 1.15) var(--ease),
-        filter var(--speed) var(--ease);
-    will-change: transform;
+    filter: brightness(0.75);
+    transition: filter var(--speed) var(--ease);
 }
-.slider .list .item .image::after {
-    width: calc(100% * var(--r2));
-    height: calc(100% * var(--r2));
-    filter: brightness(1.25);
-    transform: translate(-50%, -50%) rotate(-170deg);
-    transition-duration: calc(var(--speed) * 1.3), var(--speed);
-}
+.slider .item .lens.l2::before { filter: brightness(1.2) saturate(1.15); }
+
+/* slides after the active one turn the other way */
+.slider .item.active ~ .item .image { transform: rotate(60deg) scale(1.05); }
+.slider .item.active ~ .item .lens { --turn: 120deg; }
+.slider .item.active ~ .item .lens.l2 { --turn: 170deg; }
 
 /* active slide: everything lines up into one photo */
 .slider .list .item.active {
@@ -329,22 +340,17 @@ body.loaded .intro { opacity: 0; visibility: hidden; }
     /* slightly over-sized so the parallax never shows an edge */
     transform: rotate(0deg) scale(1.03);
 }
-.slider .item.active .image::before,
-.slider .item.active .image::after {
-    transform: translate(-50%, -50%) rotate(0deg);
-    filter: brightness(1);
+.slider .item.active .lens {
+    --turn: 0deg;
+    background: rgba(255, 255, 255, 0);
 }
+.slider .item.active .lens::before { filter: none; }
 
-/* slides after the active one */
-.slider .item.active ~ .item .image {
-    transform: rotate(60deg) scale(1.05);
-}
-.slider .item.active ~ .item .image::before {
-    transform: translate(-50%, -50%) rotate(120deg);
-}
-.slider .item.active ~ .item .image::after {
-    transform: translate(-50%, -50%) rotate(170deg);
-}
+/* Only the incoming and outgoing slides are drawn; the rest are skipped,
+   which keeps graphics memory low (this is what stopped the glitching). */
+.slider .list .item:not(.active):not(.leaving) { visibility: hidden; }
+.slider .list .item.active .image,
+.slider .list .item.leaving .image { will-change: transform, filter; }
 
 /* Readability vignette */
 .slider .vignette {
@@ -653,8 +659,8 @@ body.home:not(.loaded) .slider .item.active .image {
     transform: rotate(-60deg) scale(1.1);
     filter: blur(30px);
 }
-body.home:not(.loaded) .slider .item.active .image::before { transform: translate(-50%, -50%) rotate(-120deg); }
-body.home:not(.loaded) .slider .item.active .image::after { transform: translate(-50%, -50%) rotate(-170deg); }
+body.home:not(.loaded) .slider .item.active .lens { --turn: -120deg; background: rgba(255, 255, 255, 0.55); }
+body.home:not(.loaded) .slider .item.active .lens.l2 { --turn: -170deg; }
 body.home:not(.loaded) .slider .item.active .content h2 .line > span { transform: translateY(-110%); }
 body.home:not(.loaded) .slider .item.active .content .details { opacity: 0; transform: translateY(40px); }
 
