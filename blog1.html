@@ -3,52 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Glassmorphism Web Page</title>
-    <link href="https://fonts.cdnfonts.com/css/bebas-neue" rel="stylesheet">
-    <link href="https://fonts.cdnfonts.com/css/poppins" rel="stylesheet">
-    <link rel="stylesheet" href="blog.css">
+    <title>Erta Ale | Where To?</title>
+    <link rel="icon" href="img/logoNObg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="blog.css">
 </head>
-<body>
-    <header>
-        <figure class="logo">
-            <img src="img/logobg.png" alt="">
-        </figure>
-        <nav>
-            <svg class="hamburger" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" onclick="toggleMenu()">
-                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/>
-            </svg>
-        </nav>
-    </header>
-    <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()">
-        <div class="menu-panel" onclick="event.stopPropagation()">
-            <svg class="menu-close" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" onclick="toggleMenu()">
-                <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/>
-            </svg>
-            <h2>Destinations</h2>
-            <ul>
-                <li><a href="blog1.html" onclick="toggleMenu()">🌋 Erta Ale</a></li>
-                <li><a href="blog2.html" onclick="toggleMenu()">🏜️ Danakil Depression</a></li>
-                <li><a href="blog3.html" onclick="toggleMenu()">🌡️ Dallol</a></li>
-                <li><a href="blog4.html" onclick="toggleMenu()">⛪ Lalibela</a></li>
-                <li><a href="blog5.html" onclick="toggleMenu()">⛰️ Simien Mountains</a></li>
-                <li><a href="blog6.html" onclick="toggleMenu()">🌲 Bale Mountains</a></li>
-                <li><a href="blog7.html" onclick="toggleMenu()">🏘️ East Hararghe</a></li>
-                <li><a href="blog8.html" onclick="toggleMenu()">🐒 Gelada</a></li>
-                <li><a href="blog9.html" onclick="toggleMenu()">🏞️ Wenchi Crater Lake</a></li>
-            </ul>
-            <a href="index.html" class="menu-home" onclick="toggleMenu()">🏠 Home</a>
-        </div>
-    </div>
-  
-  <section class="slider">
-    <div class="image" style="--url: url('img/img1.jpg')"></div>
+<body class="blog">
+    <header class="site-header">
+            <a href="index.html" class="logo" aria-label="Where To? home">
+                <img src="img/logobg.png" alt="Where To? logo">
+            </a>
+            <nav>
+                <button class="hamburger" aria-label="Open destinations menu" aria-controls="menuOverlay" aria-expanded="false" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </header>
 
-  </section>
+        <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()">
+            <div class="menu-panel" onclick="event.stopPropagation()">
+                <button class="menu-close" aria-label="Close menu" onclick="toggleMenu()">
+                    <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
+                <h2>Destinations</h2>
+                <ul>
+                    <li><a href="blog1.html"><span class="menu-num">01</span>🌋 Erta Ale</a></li>
+                    <li><a href="blog2.html"><span class="menu-num">02</span>🏜️ Danakil Depression</a></li>
+                    <li><a href="blog3.html"><span class="menu-num">03</span>🌡️ Dallol</a></li>
+                    <li><a href="blog4.html"><span class="menu-num">04</span>⛪ Lalibela</a></li>
+                    <li><a href="blog5.html"><span class="menu-num">05</span>⛰️ Simien Mountains</a></li>
+                    <li><a href="blog6.html"><span class="menu-num">06</span>🌲 Bale Mountains</a></li>
+                    <li><a href="blog7.html"><span class="menu-num">07</span>🏘️ East Hararghe</a></li>
+                    <li><a href="blog8.html"><span class="menu-num">08</span>🐒 Gelada</a></li>
+                    <li><a href="blog9.html"><span class="menu-num">09</span>🏞️ Wenchi Crater Lake</a></li>
+                </ul>
+                <a href="index.html" class="menu-home">🏠 Home</a>
+            </div>
+        </div>
+
+
+    <section class="hero" aria-hidden="true">
+        <div class="image" style="--url: url('img/web/img1.jpg')"></div>
+        <div class="scroll-cue"><span></span>Scroll to read</div>
+    </section>
+
     <div class="glassmorphism">
         <div class="content">
+            <p class="eyebrow"><span class="num">01</span><span class="sep"></span>Afar Region</p>
             
 <h1>The Fiery Marvel of Erta Ale: An Adventurer's Dream</h1>
+            <p class="meta">3 min read · Erta Ale, Ethiopia</p>
 
             <p>Deep in the scorched Danakil Depression of northeastern Ethiopia lies a spectacle that feels less like Earth and more like the mouth of the underworld. Erta Ale — whose name translates chillingly to "Smoking Mountain" in the local Afar language — is home to one of the planet's few permanent lava lakes, a seething cauldron of molten basalt that has been erupting continuously for over a century. For the adventurous traveler willing to brave one of the hottest and most remote places on the planet, the reward is nothing short of transcendent: staring into the raw, primal heart of the Earth as it churns and bubbles just meters from your feet.</p>
 
@@ -71,6 +78,7 @@
 
         </div>
     </div>
+
     <script src="script.js"></script>
 </body>
 </html>

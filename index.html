@@ -3,171 +3,216 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
-    <!-- CSS Stylesheet -->
-    <title>Where-To?</title>
+    <meta name="description" content="Where To? Discover Ethiopia's most extraordinary destinations, from the lava lake of Erta Ale to the rock-hewn churches of Lalibela.">
+    <title>Where To? | Discover Ethiopia</title>
+    <link rel="icon" href="img/logoNObg.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;500;600&family=Lora:ital@0;1&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
-    
+<body class="home">
+    <div class="intro" aria-hidden="true"><img src="img/logobg.png" alt=""></div>
     <main>
-        <header>
-            <figure class="logo">
-                <img src="img/logobg.png" alt="">
-            </figure>
+        <header class="site-header">
+            <a href="index.html" class="logo" aria-label="Where To? home">
+                <img src="img/logobg.png" alt="Where To? logo">
+            </a>
             <nav>
-                <svg class="hamburger" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" onclick="toggleMenu()">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M5 7h14M5 12h14M5 17h10"/>
-                </svg>
+                <button class="hamburger" aria-label="Open destinations menu" aria-controls="menuOverlay" aria-expanded="false" onclick="toggleMenu()">
+                    <span></span><span></span><span></span>
+                </button>
             </nav>
         </header>
+
         <div class="menu-overlay" id="menuOverlay" onclick="toggleMenu()">
             <div class="menu-panel" onclick="event.stopPropagation()">
-                <svg class="menu-close" xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="none" viewBox="0 0 24 24" onclick="toggleMenu()">
-                    <path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/>
-                </svg>
+                <button class="menu-close" aria-label="Close menu" onclick="toggleMenu()">
+                    <svg width="28" height="28" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-width="2" d="M6 18 18 6M6 6l12 12"/></svg>
+                </button>
                 <h2>Destinations</h2>
                 <ul>
-                    <li><a href="blog1.html" onclick="toggleMenu()">🌋 Erta Ale</a></li>
-                    <li><a href="blog2.html" onclick="toggleMenu()">🏜️ Danakil Depression</a></li>
-                    <li><a href="blog3.html" onclick="toggleMenu()">🌡️ Dallol</a></li>
-                    <li><a href="blog4.html" onclick="toggleMenu()">⛪ Lalibela</a></li>
-                    <li><a href="blog5.html" onclick="toggleMenu()">⛰️ Simien Mountains</a></li>
-                    <li><a href="blog6.html" onclick="toggleMenu()">🌲 Bale Mountains</a></li>
-                    <li><a href="blog7.html" onclick="toggleMenu()">🏘️ East Hararghe</a></li>
-                    <li><a href="blog8.html" onclick="toggleMenu()">🐒 Gelada</a></li>
-                    <li><a href="blog9.html" onclick="toggleMenu()">🏞️ Wenchi Crater Lake</a></li>
+                    <li><a href="blog1.html"><span class="menu-num">01</span>🌋 Erta Ale</a></li>
+                    <li><a href="blog2.html"><span class="menu-num">02</span>🏜️ Danakil Depression</a></li>
+                    <li><a href="blog3.html"><span class="menu-num">03</span>🌡️ Dallol</a></li>
+                    <li><a href="blog4.html"><span class="menu-num">04</span>⛪ Lalibela</a></li>
+                    <li><a href="blog5.html"><span class="menu-num">05</span>⛰️ Simien Mountains</a></li>
+                    <li><a href="blog6.html"><span class="menu-num">06</span>🌲 Bale Mountains</a></li>
+                    <li><a href="blog7.html"><span class="menu-num">07</span>🏘️ East Hararghe</a></li>
+                    <li><a href="blog8.html"><span class="menu-num">08</span>🐒 Gelada</a></li>
+                    <li><a href="blog9.html"><span class="menu-num">09</span>🏞️ Wenchi Crater Lake</a></li>
                 </ul>
-                <a href="index.html" class="menu-home" onclick="toggleMenu()">🏠 Home</a>
+                <a href="index.html" class="menu-home">🏠 Home</a>
             </div>
         </div>
-        <section class="slider">
+
+        <section class="slider" aria-roledescription="carousel" aria-label="Ethiopian destinations">
             <div class="list">
-                <div class="item active">
-                    <div class="image" style="--url: url('img/img1.jpg')"></div>
+                <article class="item active" data-name="Erta Ale" aria-roledescription="slide" aria-label="1 of 9: Erta Ale">
+                    <div class="image" style="--url: url('img/web/img1.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span></h2>
-                        <p>
-                            Erta Ale, a mesmerizing basaltic shield volcano in Ethiopia's Afar Region, captivates travelers with its unique, continuously active lava lake—the longest-lasting on Earth. Known as the "smoking mountain" and "the gateway to hell," this geological wonder offers an extraordinary adventure amidst the dramatic landscapes of the Danakil Depression. Witness the power of the Earth's tectonic forces and the awe-inspiring glow of molten lava in a truly remote and otherworldly setting.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog1.html"><span> Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">01</span><span class="sep"></span>Afar Region</p>
+                            <h3 class="dest-name">Erta Ale</h3>
+                            <p class="desc">Erta Ale, a mesmerizing basaltic shield volcano in Ethiopia's Afar Region, captivates travelers with its unique, continuously active lava lake—the longest-lasting on Earth. Known as the "smoking mountain" and "the gateway to hell," this geological wonder offers an extraordinary adventure amidst the dramatic landscapes of the Danakil Depression. Witness the power of the Earth's tectonic forces and the awe-inspiring glow of molten lava in a truly remote and otherworldly setting.</p>
+                            <a class="readmore" href="blog1.html" data-index="0">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item ">
-                    <div class="image" style="--url: url('img/img2.jpg')"></div>
+                </article>
+                <article class="item" data-name="Danakil Depression" aria-roledescription="slide" aria-label="2 of 9: Danakil Depression">
+                    <div class="image" style="--url: url('img/web/img2.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                            Danakil Depression, discover the ancient art of salt mining amidst scorching flats under a relentless sun. Witness sulfur springs and active volcanoes shaped by tectonic clashes in one of Earth's hottest and lowest regions. Here, resilient Afar miners load salt onto camels for a grueling trek to market towns, highlighting the stark beauty and human endurance of the Danakil.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog2.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">02</span><span class="sep"></span>Afar Region</p>
+                            <h3 class="dest-name">Danakil Depression</h3>
+                            <p class="desc">Danakil Depression, discover the ancient art of salt mining amidst scorching flats under a relentless sun. Witness sulfur springs and active volcanoes shaped by tectonic clashes in one of Earth's hottest and lowest regions. Here, resilient Afar miners load salt onto camels for a grueling trek to market towns, highlighting the stark beauty and human endurance of the Danakil.</p>
+                            <a class="readmore" href="blog2.html" data-index="1">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img3.jpg')"></div>
+                </article>
+                <article class="item" data-name="Dallol" aria-roledescription="slide" aria-label="3 of 9: Dallol">
+                    <div class="image" style="--url: url('img/web/img3.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span></h2>
-                        <p>
-                            Dallol, nestled in Ethiopia's Afar Region, boasts the highest year-round average temperature on Earth. This ghost town, 130 meters (430 feet) below sea level, features a vivid hydrothermal system with vibrant springs, terraces, and fumaroles. Its extreme climate, with temperatures reaching 49°C (121°F), creates a Martian-like terrain. Despite its harsh conditions, Dallol's historical railway and salt mining legacy add intriguing layers to its allure.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog3.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">03</span><span class="sep"></span>Afar Region</p>
+                            <h3 class="dest-name">Dallol</h3>
+                            <p class="desc">Dallol, nestled in Ethiopia's Afar Region, boasts the highest year-round average temperature on Earth. This ghost town, 130 meters (430 feet) below sea level, features a vivid hydrothermal system with vibrant springs, terraces, and fumaroles. Its extreme climate, with temperatures reaching 49°C (121°F), creates a Martian-like terrain. Despite its harsh conditions, Dallol's historical railway and salt mining legacy add intriguing layers to its allure.</p>
+                            <a class="readmore" href="blog3.html" data-index="2">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img4.jpg')"></div>
+                </article>
+                <article class="item" data-name="Lalibela" aria-roledescription="slide" aria-label="4 of 9: Lalibela">
+                    <div class="image" style="--url: url('img/web/img4.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                            Lalibela, Ethiopia, boasts remarkable 12th and 13th-century rock-cut churches, carved directly from solid rock during King Lalibela's reign. These monolithic structures, modeled after Jerusalem's architecture, are not only architectural marvels but also profound pilgrimage sites for Ethiopian Christians. Perched at 2,500 meters (8,200 feet) above sea level, Lalibela offers a mystical journey through ancient history and spiritual devotion amidst stunning mountain vistas.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog4.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">04</span><span class="sep"></span>Amhara Region</p>
+                            <h3 class="dest-name">Lalibela</h3>
+                            <p class="desc">Lalibela, Ethiopia, boasts remarkable 12th and 13th-century rock-cut churches, carved directly from solid rock during King Lalibela's reign. These monolithic structures, modeled after Jerusalem's architecture, are not only architectural marvels but also profound pilgrimage sites for Ethiopian Christians. Perched at 2,500 meters (8,200 feet) above sea level, Lalibela offers a mystical journey through ancient history and spiritual devotion amidst stunning mountain vistas.</p>
+                            <a class="readmore" href="blog4.html" data-index="3">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img5.jpg')"></div>
+                </article>
+                <article class="item" data-name="Simien Mountains" aria-roledescription="slide" aria-label="5 of 9: Simien Mountains">
+                    <div class="image" style="--url: url('img/web/img5.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span></h2>
-                        <p>
-                            Simien Mountains National Park, Ethiopia's largest, is a sanctuary of stunning beauty and biodiversity. Nestled in the Amhara Region, it boasts Ras Dashan, Ethiopia's highest peak, and is home to unique wildlife like the Ethiopian wolf and walia ibex. This UNESCO World Heritage site captivates with dramatic cliffs, deep valleys, and diverse flora, including giant lobelias and endemic bird species. Established in 1969, the park faces conservation challenges but remains a vital refuge, offering a glimpse into Ethiopia's natural wonders and ongoing conservation efforts.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog5.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">05</span><span class="sep"></span>Amhara Region</p>
+                            <h3 class="dest-name">Simien Mountains</h3>
+                            <p class="desc">Simien Mountains National Park, Ethiopia's largest, is a sanctuary of stunning beauty and biodiversity. Nestled in the Amhara Region, it boasts Ras Dashan, Ethiopia's highest peak, and is home to unique wildlife like the Ethiopian wolf and walia ibex. This UNESCO World Heritage site captivates with dramatic cliffs, deep valleys, and diverse flora, including giant lobelias and endemic bird species. Established in 1969, the park faces conservation challenges but remains a vital refuge, offering a glimpse into Ethiopia's natural wonders and ongoing conservation efforts.</p>
+                            <a class="readmore" href="blog5.html" data-index="4">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img6.jpg')"></div>
+                </article>
+                <article class="item" data-name="Bale Mountains" aria-roledescription="slide" aria-label="6 of 9: Bale Mountains">
+                    <div class="image" style="--url: url('img/web/img6.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                           Bale Mountains National Park (BMNP) in Ethiopia is a biodiversity haven, encompassing the Bale Mountains and expansive Sanetti Plateau. This Afromontane region boasts high animal endemicity levels, attracting wildlife enthusiasts and conservationists. Its landscapes include lush forests, rugged mountains, and vital water sources supporting downstream communities. BMNP plays a crucial role in climate regulation and conservation efforts, exemplified by its nomination to the World Heritage Tentative List.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog6.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">06</span><span class="sep"></span>Oromia Region</p>
+                            <h3 class="dest-name">Bale Mountains</h3>
+                            <p class="desc">Bale Mountains National Park (BMNP) in Ethiopia is a biodiversity haven, encompassing the Bale Mountains and expansive Sanetti Plateau. This Afromontane region boasts high animal endemicity levels, attracting wildlife enthusiasts and conservationists. Its landscapes include lush forests, rugged mountains, and vital water sources supporting downstream communities. BMNP plays a crucial role in climate regulation and conservation efforts, exemplified by its nomination to the World Heritage Tentative List.</p>
+                            <a class="readmore" href="blog6.html" data-index="5">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img7.png')"></div>
+                </article>
+                <article class="item" data-name="East Hararghe" aria-roledescription="slide" aria-label="7 of 9: East Hararghe">
+                    <div class="image" style="--url: url('img/web/img7b.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                            East Hararghe, nestled in Ethiopia's Oromia Region, invites travelers to explore its rich cultural tapestry with vibrant towns like Deder, Haramaya, and Babille. Home to Haramaya University and the Babille Elephant Sanctuary, this region promises unique cultural encounters and wildlife experiences, making it an ideal gateway for adventurous explorations in Ethiopia.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog7.html"><span >Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">07</span><span class="sep"></span>Oromia Region</p>
+                            <h3 class="dest-name">East Hararghe</h3>
+                            <p class="desc">East Hararghe, nestled in Ethiopia's Oromia Region, invites travelers to explore its rich cultural tapestry with vibrant towns like Deder, Haramaya, and Babille. Home to Haramaya University and the Babille Elephant Sanctuary, this region promises unique cultural encounters and wildlife experiences, making it an ideal gateway for adventurous explorations in Ethiopia.</p>
+                            <a class="readmore" href="blog7.html" data-index="6">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img8.jpg')"></div>
+                </article>
+                <article class="item" data-name="Gelada" aria-roledescription="slide" aria-label="8 of 9: Gelada">
+                    <div class="image" style="--url: url('img/web/img8.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                            The gelada, or bleeding-heart monkey, thrives uniquely in Ethiopia's Highlands. With buff to dark brown fur, males sport red chest patches while females develop fluid-filled blisters during estrus. Living in high-altitude bands, they form complex societies of reproductive units and male groups, centered around a grassy diet. Despite declines, they're presently least concern, cherished for their distinct habitat and social dynamics.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog8.html"><span >Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">08</span><span class="sep"></span>Ethiopian Highlands</p>
+                            <h3 class="dest-name">Gelada</h3>
+                            <p class="desc">The gelada, or bleeding-heart monkey, thrives uniquely in Ethiopia's Highlands. With buff to dark brown fur, males sport red chest patches while females develop fluid-filled blisters during estrus. Living in high-altitude bands, they form complex societies of reproductive units and male groups, centered around a grassy diet. Despite declines, they're presently least concern, cherished for their distinct habitat and social dynamics.</p>
+                            <a class="readmore" href="blog8.html" data-index="7">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
-                <div class="item">
-                    <div class="image" style="--url: url('img/img10.jpg')"></div>
+                </article>
+                <article class="item" data-name="Wenchi Crater Lake" aria-roledescription="slide" aria-label="9 of 9: Wenchi Crater Lake">
+                    <div class="image" style="--url: url('img/web/img10.jpg')"></div>
                     <div class="content">
-                        <h2>Where Do You Want To <span class="Go">Go Next?</span> </h2>
-                        <p>
-                           Wenchi crater lake, located 98 km west of Addis Ababa in Ethiopia's Oromia Region, offers a stunning natural experience with its expansive 4.8 km wide caldera and serene Wonchi lake. Surrounded by hot springs, cascading waterfalls, and lush valleys, it boasts rich biodiversity and cultural heritage. Visitors can explore the lake's islands, including the ancient Cherkos monastery dating back to the 13th century, accessible by ferry. Recent developments, like the Ambo-Waliso road and Ethiopian Airlines' new eco-resort, have made Wenchi a popular destination for both locals and tourists seeking adventure and tranquility.
-                        </p>
-                        <button class="readmore">
-                            <a href="blog9.html"><span>Click Here to Read More and Plan Your Trip</span></a>
-                        </button>
+                        <h2><span class="line"><span>Where Do You</span></span><span class="line"><span>Want To</span></span><span class="line"><span class="Go">Go Next?</span></span></h2>
+                        <div class="details">
+                            <p class="eyebrow"><span class="num">09</span><span class="sep"></span>Oromia Region</p>
+                            <h3 class="dest-name">Wenchi Crater Lake</h3>
+                            <p class="desc">Wenchi crater lake, located 98 km west of Addis Ababa in Ethiopia's Oromia Region, offers a stunning natural experience with its expansive 4.8 km wide caldera and serene Wonchi lake. Surrounded by hot springs, cascading waterfalls, and lush valleys, it boasts rich biodiversity and cultural heritage. Visitors can explore the lake's islands, including the ancient Cherkos monastery dating back to the 13th century, accessible by ferry. Recent developments, like the Ambo-Waliso road and Ethiopian Airlines' new eco-resort, have made Wenchi a popular destination for both locals and tourists seeking adventure and tranquility.</p>
+                            <a class="readmore" href="blog9.html" data-index="8">
+                                <span>Read more &amp; plan your trip</span>
+                                <svg aria-hidden="true" width="20" height="20" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14m-5-5 5 5-5 5"/></svg>
+                            </a>
+                        </div>
                     </div>
-                </div>
+                </article>
             </div>
-            <div class="arrows">
-                <button id="prev">
-                    <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4"/>
-                    </svg>
+            <div class="vignette" aria-hidden="true"></div>
+
+            <div class="controls">
+                <button id="prev" class="arrow" aria-label="Previous destination">
+                    <svg aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12l4-4m-4 4 4 4"/></svg>
                 </button>
-                <button id="next">
-                    <svg class="w-6 h-6 text-gray-800 dark:text-white" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24">
-                        <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/>
-                    </svg>
+                <div class="dots" role="tablist">
+                    <button class="dot active" data-index="0" aria-label="Go to Erta Ale"><span class="fill"></span><span class="label">Erta Ale</span></button>
+                    <button class="dot" data-index="1" aria-label="Go to Danakil Depression"><span class="fill"></span><span class="label">Danakil Depression</span></button>
+                    <button class="dot" data-index="2" aria-label="Go to Dallol"><span class="fill"></span><span class="label">Dallol</span></button>
+                    <button class="dot" data-index="3" aria-label="Go to Lalibela"><span class="fill"></span><span class="label">Lalibela</span></button>
+                    <button class="dot" data-index="4" aria-label="Go to Simien Mountains"><span class="fill"></span><span class="label">Simien Mountains</span></button>
+                    <button class="dot" data-index="5" aria-label="Go to Bale Mountains"><span class="fill"></span><span class="label">Bale Mountains</span></button>
+                    <button class="dot" data-index="6" aria-label="Go to East Hararghe"><span class="fill"></span><span class="label">East Hararghe</span></button>
+                    <button class="dot" data-index="7" aria-label="Go to Gelada"><span class="fill"></span><span class="label">Gelada</span></button>
+                    <button class="dot" data-index="8" aria-label="Go to Wenchi Crater Lake"><span class="fill"></span><span class="label">Wenchi Crater Lake</span></button>
+                </div>
+                <div class="counter" aria-live="polite"><span class="current">01</span><span class="total">/ 09</span></div>
+                <button id="autoplay" class="arrow small" aria-label="Pause slideshow" title="Pause / play">
+                    <svg class="i-pause" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                    <svg class="i-play" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg>
+                </button>
+                <button id="next" class="arrow" aria-label="Next destination">
+                    <svg aria-hidden="true" width="24" height="24" fill="none" viewBox="0 0 24 24"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 12H5m14 0-4 4m4-4-4-4"/></svg>
                 </button>
             </div>
+            <div class="hint" aria-hidden="true">Swipe, scroll or use ← → keys</div>
         </section>
     </main>
-
 
     <script src="script.js"></script>
 </body>
